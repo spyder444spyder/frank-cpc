@@ -11,6 +11,7 @@
 #include "cpc_adapter.h"
 #include "ff.h"
 #include "psram_allocator.h"
+#include "crash_handler.h"
 
 #include <stdio.h>
 #include <string.h>
