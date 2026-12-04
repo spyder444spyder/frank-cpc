@@ -1,0 +1,45 @@
+name: Build FRANK CPC UF2
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake gcc-arm-none-eabi libnewlib-arm-none-eabi build-essential python3 git pkg-config libusb-1.0-0-dev
+
+      - name: Get Pico SDK
+        run: |
+          git clone -b master https://github.com --depth 1
+          cd pico-sdk && git submodule update --init --depth 1
+
+      - name: Build picotool
+        run: |
+          git clone -b master https://github.com --depth 1
+          mkdir picotool/build && cd picotool/build
+          cmake -DPICO_SDK_PATH=${{ github.workspace }}/pico-sdk ..
+          make -j$(nproc)
+          sudo make install
+
+      - name: Build UF2
+        env:
+          PICO_SDK_PATH: ${{ github.workspace }}/pico-sdk
+        run: |
+          chmod +x release.sh
+          ./release.sh 378mhz
+
+      - name: Upload UF2
+        uses: actions/upload-artifact@v4
+        with:
+          name: frank-cpc-378mhz
+          path: release/*.uf2
