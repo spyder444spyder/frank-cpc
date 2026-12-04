@@ -9,9 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          submodules: recursive
+        uses: actions/checkout@v5
+
+      - name: Clone submodule frank-hdmi-sound
+        run: |
+          rm -rf frank-hdmi-sound
+          git clone https://github.com --depth 1
 
       - name: Install build tools
         run: |
@@ -39,7 +42,7 @@ jobs:
           ./release.sh 378mhz
 
       - name: Upload UF2
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: frank-cpc-378mhz
           path: release/*.uf2
