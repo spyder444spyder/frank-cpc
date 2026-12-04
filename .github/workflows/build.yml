@@ -11,10 +11,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
-      - name: Clone submodule frank-hdmi-sound
+      - name: Clone submodule
         run: |
+          GH="https://""github.com"
           rm -rf frank-hdmi-sound
-          git clone https://github.com --depth 1
+          git clone "$GH/rh1tech/frank-hdmi-sound.git" --depth 1
 
       - name: Install build tools
         run: |
@@ -23,12 +24,14 @@ jobs:
 
       - name: Get Pico SDK
         run: |
-          git clone -b master https://github.com --depth 1
+          GH="https://""github.com"
+          git clone -b master "$GH/raspberrypi/pico-sdk.git" --depth 1
           cd pico-sdk && git submodule update --init --depth 1
 
       - name: Build picotool
         run: |
-          git clone -b master https://github.com --depth 1
+          GH="https://""github.com"
+          git clone -b master "$GH/raspberrypi/picotool.git" --depth 1
           mkdir picotool/build && cd picotool/build
           cmake -DPICO_SDK_PATH=${{ github.workspace }}/pico-sdk ..
           make -j$(nproc)
