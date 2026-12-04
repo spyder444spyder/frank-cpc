@@ -133,7 +133,8 @@ int cpc_disk_rescan(void) {
         if (fr != FR_OK) return 0;
     }
 
-    while (g_cpc_disk_entry_count < CPC_DISK_MAX_ENTRIES) {
+       while (g_cpc_disk_entry_count < CPC_DISK_MAX_ENTRIES) {
+        crash_handler_feed();
         fr = f_readdir(&dir, &fi);
         if (fr != FR_OK || fi.fname[0] == 0) break;
         if (fi.fname[0] == '.') continue;
