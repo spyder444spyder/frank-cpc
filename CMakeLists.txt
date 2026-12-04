@@ -30,9 +30,9 @@ if(NOT PLATFORM STREQUAL "m1" AND NOT PLATFORM STREQUAL "m2" AND NOT PLATFORM ST
     message(FATAL_ERROR "Unknown PLATFORM '${PLATFORM}' — must be m1, m2, or z0")
 endif()
 
-set(CPU_SPEED "378" CACHE STRING "CPU clock in MHz")
-set(PSRAM_SPEED "84" CACHE STRING "PSRAM max frequency in MHz")
-set(FLASH_SPEED "66"  CACHE STRING "Flash target max frequency in MHz")
+set(CPU_SPEED "252" CACHE STRING "CPU clock in MHz")
+set(PSRAM_SPEED "66" CACHE STRING "PSRAM max frequency in MHz")
+set(FLASH_SPEED "44"  CACHE STRING "Flash target max frequency in MHz")
 
 # Z0 (Waveshare RP2350-PiZero) requires a custom board definition
 if(PLATFORM STREQUAL "z0")
