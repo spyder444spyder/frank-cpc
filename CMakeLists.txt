@@ -31,7 +31,7 @@ if(NOT PLATFORM STREQUAL "m1" AND NOT PLATFORM STREQUAL "m2" AND NOT PLATFORM ST
 endif()
 
 set(CPU_SPEED "378" CACHE STRING "CPU clock in MHz")
-set(PSRAM_SPEED "100" CACHE STRING "PSRAM max frequency in MHz")
+set(PSRAM_SPEED "84" CACHE STRING "PSRAM max frequency in MHz")
 set(FLASH_SPEED "66"  CACHE STRING "Flash target max frequency in MHz")
 
 # Z0 (Waveshare RP2350-PiZero) requires a custom board definition
