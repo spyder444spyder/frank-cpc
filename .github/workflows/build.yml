@@ -11,12 +11,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
-      - name: Clone submodule
-        run: |
-          GH="https://""github.com"
-          rm -rf frank-hdmi-sound
-          git clone "$GH/rh1tech/frank-hdmi-sound.git" --depth 1
-
       - name: Install build tools
         run: |
           sudo apt-get update
@@ -41,11 +35,11 @@ jobs:
         env:
           PICO_SDK_PATH: ${{ github.workspace }}/pico-sdk
         run: |
-          chmod +x release.sh
-          ./release.sh 378mhz
+          chmod +x build.sh
+          PLATFORM=m2 HDMI_DRIVER=HDMI_PIO USB_HID=1 ./build.sh
 
       - name: Upload UF2
         uses: actions/upload-artifact@v5
         with:
           name: frank-cpc-378mhz
-          path: release/*.uf2
+          path: build/frank-cpc.uf2
