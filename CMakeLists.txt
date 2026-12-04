@@ -30,7 +30,7 @@ if(NOT PLATFORM STREQUAL "m1" AND NOT PLATFORM STREQUAL "m2" AND NOT PLATFORM ST
     message(FATAL_ERROR "Unknown PLATFORM '${PLATFORM}' — must be m1, m2, or z0")
 endif()
 
-set(CPU_SPEED "504" CACHE STRING "CPU clock in MHz")
+set(CPU_SPEED "378" CACHE STRING "CPU clock in MHz")
 set(PSRAM_SPEED "100" CACHE STRING "PSRAM max frequency in MHz")
 set(FLASH_SPEED "66"  CACHE STRING "Flash target max frequency in MHz")
 
